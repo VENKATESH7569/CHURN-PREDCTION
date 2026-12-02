@@ -1,46 +1,36 @@
-# Churn Prediction Project
+# Customer Churn Prediction
 
-## Project Overview
-This project aims to predict customer churn using machine learning techniques. Customer churn refers to customers discontinuing their service, and predicting it helps businesses take proactive measures to retain customers and reduce revenue loss.
+An exploratory machine learning project using the Telco Customer Churn dataset. The notebook builds a Logistic Regression baseline and visualizes churn by monthly charges and contract type.
 
-## Dataset
-The dataset contains customer data with various attributes related to their demographics, account details, and services used. Key features include:
+## Workflow
 
-- **customerID**: Unique identifier for each customer  
-- **gender**: Male or Female  
-- **SeniorCitizen**: Whether the customer is a senior citizen (1, 0)  
-- **Partner**: Whether the customer has a partner (Yes, No)  
-- **Dependents**: Whether the customer has dependents (Yes, No)  
-- **tenure**: Number of months the customer has stayed with the company  
-- **PhoneService**: Whether the customer has phone service (Yes, No)  
-- **MultipleLines**: Whether the customer has multiple phone lines (Yes, No, No phone service)  
-- **InternetService**: Customer’s internet service provider (DSL, Fiber optic, No)  
-- **OnlineSecurity**: Whether the customer has online security add-on (Yes, No, No internet service)  
-- **DeviceProtection**: Whether the customer has device protection (Yes, No, No internet service)  
-- **TechSupport**: Whether the customer has tech support service (Yes, No, No internet service)  
-- **StreamingTV**: Whether the customer streams TV (Yes, No, No internet service)  
-- **StreamingMovies**: Whether the customer streams movies (Yes, No, No internet service)  
-- **Contract**: Contract type (Month-to-month, One year, Two year)  
-- **PaperlessBilling**: Whether paperless billing is enabled (Yes, No)  
-- **PaymentMethod**: Payment method used by the customer  
-- **MonthlyCharges**: The amount charged monthly  
-- **TotalCharges**: Total amount charged to the customer  
-- **Churn**: Whether the customer churned (Yes, No) — target variable
+- Inspect customer records, missing values, and class distribution.
+- Encode categorical features with pandas.
+- Train Logistic Regression using an 80/20 train/test split.
+- Report classification accuracy.
+- Explore churn distributions with Matplotlib and Seaborn.
 
-## Objective
-Build a classification model to accurately predict whether a customer will churn based on their attributes.
+## Run locally
 
-## Approach
-1. Data cleaning and preprocessing (handling missing values, converting categorical variables)  
-2. Exploratory data analysis (visualizing distributions and relationships)  
-3. Feature engineering and encoding categorical variables  
-4. Model training using algorithms such as Logistic Regression, Random Forest, and XGBoost  
-5. Model evaluation with metrics including accuracy, precision, recall, F1-score, and ROC-AUC  
-6. Hyperparameter tuning to optimize model performance
+```bash
+git clone https://github.com/VENKATESH7569/CHURN-PREDCTION.git
+cd CHURN-PREDCTION
+python -m venv .venv
+```
 
-## Technologies Used
-- Python  
-- Pandas, NumPy  
-- Scikit-learn  
-- Matplotlib, Seaborn  
-- Jupyter Notebook
+Activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` on macOS/Linux.
+
+```bash
+python -m pip install -r requirements.txt
+jupyter notebook
+```
+
+Open [CHURN PREDICTION.ipynb](CHURN%20PREDICTION.ipynb). Obtain `WA_Fn-UseC_-Telco-Customer-Churn.csv` separately; it is not included. Update the notebook's `pd.read_csv` path to your local copy before running.
+
+## Interpretation
+
+This is a baseline experiment. The current notebook evaluates accuracy; it does not implement the Random Forest, XGBoost, hyperparameter tuning, or ROC-AUC evaluation previously listed in the README. Review feature selection, class balance, and additional metrics before drawing conclusions about customer retention.
+
+## Technology
+
+Python, pandas, NumPy, scikit-learn, Matplotlib, Seaborn, and Jupyter.
